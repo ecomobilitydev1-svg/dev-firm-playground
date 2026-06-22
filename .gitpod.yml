@@ -1,0 +1,32 @@
+image:
+  file: .devcontainer/Dockerfile
+
+tasks:
+  - init: |
+      echo "Running init script"
+      if [ -f .devcontainer/scripts/setup.sh ]; then
+        .devcontainer/scripts/setup.sh || true
+      fi
+      if [ -f package.json ]; then
+        npm ci || true
+      fi
+    command: bash -lc "echo 'Workspace ready'; exec bash"
+
+ports:
+  - port: 3000
+    onOpen: open-preview
+  - port: 8000
+    onOpen: open-preview
+
+vscode:
+  extensions:
+    - ms-python.python
+    - esbenp.prettier-vscode
+    - dbaeumer.vscode-eslint
+    - github.vscode-pull-request-github
+    - ms-vscode.cpptools
+    - eamodio.gitlens
+
+# prevent automatic prebuilds unless configured in Gitpod settings
+prebuilds:
+  enabled: false
