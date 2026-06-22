@@ -1,10 +1,7 @@
 {
-  "name": "Dev-Firm Mega Codespace",
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
-  "features": {
-    "ghcr.io/devcontainers/features/node:1": { "version": "20" },
-    "ghcr.io/devcontainers/features/python:1": { "version": "3.11" },
-    "ghcr.io/devcontainers/features/docker-in-docker:1": {}
+  "name": "Dev-Firm Mega",
+  "build": {
+    "dockerfile": "Dockerfile"
   },
   "customizations": {
     "vscode": {
@@ -14,11 +11,17 @@
         "dbaeumer.vscode-eslint",
         "github.vscode-pull-request-github",
         "ms-vscode.cpptools",
-        "eamodio.gitlens"
+        "eamodio.gitlens",
+        "ms-azuretools.vscode-docker",
+        "hashicorp.terraform",
+        "ms-kubernetes-tools.vscode-kubernetes-tools",
+        "golang.go",
+        "rust-lang.rust-analyzer",
+        "redhat.java"
       ]
     }
   },
-  "postCreateCommand": "if [ -f package.json ]; then npm ci; fi; python -m pip install --user pipx || true; pipx ensurepath || true",
-  "forwardPorts": [3000,8000,9229],
+  "postCreateCommand": ".devcontainer/scripts/setup.sh",
+  "forwardPorts": [3000,8000,9000,9229,5000],
   "remoteUser": "vscode"
 }
